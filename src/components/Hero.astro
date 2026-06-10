@@ -535,13 +535,20 @@
 
       this.pupilEl.setAttribute('cx', this.center.x + x);
       this.pupilEl.setAttribute('cy', this.center.y + y);
-      this.topEyelidEl.setAttribute('y', Math.min(this.topEyelidY, this.topEyelidY + 1.1 * y));
-      this.bottomEyelidEl.setAttribute('y', Math.max(this.bottomEyelidY, this.bottomEyelidY + 1.1 * y));
+      this.topEyelidEl.setAttribute(
+        'y',
+        Math.min(this.topEyelidY, this.topEyelidY + 1.1 * y)
+      );
+      this.bottomEyelidEl.setAttribute(
+        'y',
+        Math.max(this.bottomEyelidY, this.bottomEyelidY + 1.1 * y)
+      );
       this.browEl.style.transform = `translateY(${-quadrupleEllipseEqation(20, 4, 20, 1, y)}px)`;
     }
 
     static pupilRFromObjectDistance(r, d, capMin, capMax) {
-      if (d <= capMin) return lineThroughPoints(0, (r * 3) / 4, capMin, (r * 3) / 4)(d);
+      if (d <= capMin)
+        return lineThroughPoints(0, (r * 3) / 4, capMin, (r * 3) / 4)(d);
       if (d >= capMax) return r;
       return lineThroughPoints(capMin, (r * 3) / 4, capMax, r)(d);
     }
@@ -588,7 +595,7 @@
   setTimeout(() => {
     let onMoveTimer;
 
-    document.addEventListener('mousemove', (e) => {
+    document.addEventListener('mousemove', e => {
       const r = eyeRadius;
       const leftEyeBB = leftEye.el.getBoundingClientRect();
       const rightEyeBB = rightEye.el.getBoundingClientRect();
@@ -603,12 +610,21 @@
         y: (leftEyeBB.cy + rightEyeBB.cy) / 2
       };
 
-      const mouseDistance = Math.hypot(e.clientX - middleEyesPoint.x, e.clientY - middleEyesPoint.y);
+      const mouseDistance = Math.hypot(
+        e.clientX - middleEyesPoint.x,
+        e.clientY - middleEyesPoint.y
+      );
       const squintMinCap = (rightEyeBB.left - leftEyeBB.right) * 4;
-      const squintMaxCap = (500 * svgEl.getBoundingClientRect().width) / svgEl.getAttribute('width');
+      const squintMaxCap =
+        (500 * svgEl.getBoundingClientRect().width) / svgEl.getAttribute('width');
       const isSquint = mouseDistance < squintMinCap;
 
-      const pupilOffset = Eye.pupilRFromObjectDistance(r, mouseDistance, squintMinCap, squintMaxCap);
+      const pupilOffset = Eye.pupilRFromObjectDistance(
+        r,
+        mouseDistance,
+        squintMinCap,
+        squintMaxCap
+      );
 
       const leftEyeIntersection = intersectCircle(
         isSquint ? leftEyeBB.cx : middleEyesPoint.x,
@@ -636,7 +652,11 @@
 
   function intersectCircle(cx, cy, r, x, y) {
     const alpha = Math.atan2(y - cy, x - cx);
-    return { x: r * Math.cos(alpha), y: r * Math.sin(alpha), sin: Math.sin(alpha) };
+    return {
+      x: r * Math.cos(alpha),
+      y: r * Math.sin(alpha),
+      sin: Math.sin(alpha)
+    };
   }
 
   function lineThroughPoints(x1, y1, x2, y2) {
@@ -644,7 +664,7 @@
     if (lineThroughPoints._cache[key]) return lineThroughPoints._cache[key];
     const k = (y1 - y2) / (x1 - x2);
     const b = (x1 * y2 - x2 * y1) / (x1 - x2);
-    lineThroughPoints._cache[key] = (x) => k * x + b;
+    lineThroughPoints._cache[key] = x => k * x + b;
     return lineThroughPoints._cache[key];
   }
   lineThroughPoints._cache = {};
@@ -658,7 +678,8 @@
     if (x < -a) return b + (b / a) * Math.sqrt(-x * x - 4 * a * x - 3 * a * a);
     if (x < 0) return b - (b / a) * Math.sqrt(a * a - x * x);
     if (x < a2) return -b2 + (b2 / a2) * Math.sqrt(a2 * a2 - x * x);
-    if (x < 2 * a2) return -b2 - (b2 / a2) * Math.sqrt(-x * x + 4 * a2 * x - 3 * a2 * a2);
+    if (x < 2 * a2)
+      return -b2 - (b2 / a2) * Math.sqrt(-x * x + 4 * a2 * x - 3 * a2 * a2);
     return -2 * b2;
   }
 </script>
